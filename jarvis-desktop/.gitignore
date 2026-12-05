@@ -1,0 +1,6 @@
+node_modules/
+.env
+.jarvis/
+kg-drop/
+jarvis-test/
+*.log

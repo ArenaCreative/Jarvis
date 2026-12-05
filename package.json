@@ -1,0 +1,23 @@
+{
+  "name": "jarvis-inbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jarvis: reads your Gmail (read-only) and tells you what needs action.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "jarvis": "node src/index.ts",
+    "brief": "node src/index.ts brief",
+    "auth": "node src/index.ts auth",
+    "status": "node src/index.ts status",
+    "demo": "node src/index.ts --demo",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./test/setup.mjs --test test/"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

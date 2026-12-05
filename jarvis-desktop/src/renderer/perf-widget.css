@@ -1,0 +1,37 @@
+/* Performance overlay: dark, 65% opaque so it reads over bright games. Same palette as styles.css. */
+:root {
+  --hud-rgb: 34, 196, 206;
+  --accent: #ff6b2c;
+  --text: #e6f8f9;
+  --muted: #6c979c;
+  --display: 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--display);
+  color: var(--text);
+  user-select: none;
+}
+
+.perf {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: rgba(2, 8, 9, 0.65);
+  border: 1px solid rgba(var(--hud-rgb), 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.row { display: flex; align-items: baseline; gap: 8px; }
+.row.big { font-size: 22px; }
+.label { color: rgb(var(--hud-rgb)); font-size: 11px; letter-spacing: 0.08em; min-width: 30px; }
+.small { color: var(--muted); font-size: 12px; }
+.warn { color: var(--accent); }

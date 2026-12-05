@@ -1,0 +1,148 @@
+/* "Jarvis Tracking" desktop widget (separate always-on-top window). Same palette as styles.css. */
+:root {
+  --hud-rgb: 34, 196, 206;
+  --hud: rgb(var(--hud-rgb));
+  --hud-bright: rgb(110, 232, 236);
+  --accent: #ff6b2c;
+  --text: #e6f8f9;
+  --muted: #6c979c;
+  --display: 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  /* how visible the widget is when the mouse is elsewhere */
+  --idle-opacity: 0.35;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  user-select: none;
+}
+
+/* Low opacity until hovered, then fully visible. */
+.widget {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(var(--hud-rgb), 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(11, 35, 40, 0.96), rgba(4, 16, 20, 0.96));
+  opacity: var(--idle-opacity);
+  transition: opacity 0.25s ease;
+}
+
+body:hover .widget, .widget:focus-within { opacity: 1; }
+
+.widget-head {
+  -webkit-app-region: drag; /* move the widget by its header */
+  flex: none;
+  padding: 3px 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f2feff;
+  background: linear-gradient(90deg, rgba(var(--hud-rgb), 0.15), rgba(var(--hud-rgb), 0.55), rgba(var(--hud-rgb), 0.15));
+  cursor: move;
+}
+
+.widget-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px;
+  padding: 4px 10px 6px;
+  align-items: center;
+}
+
+.widget-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.widget-timer { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.w-time {
+  font-family: var(--display);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  line-height: 1;
+  color: #eaf8ff;
+  text-shadow: 0 0 12px rgba(110, 232, 236, 0.4);
+}
+
+.w-buttons { display: flex; flex-direction: column; gap: 3px; }
+
+.pill {
+  padding: 1px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(var(--hud-rgb), 0.62);
+  color: #f2feff;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.pill:hover, .pill:focus-visible { background: rgba(var(--hud-rgb), 0.9); outline: none; }
+.pill.accent { background: var(--accent); }
+.pill.accent:hover, .pill.accent:focus-visible { background: #ff8550; }
+
+.w-row, .w-tracked {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 6px;
+  font-size: 13px;
+}
+
+.w-dot { width: 9px; height: 9px; border-radius: 50%; background: #eaf8ff; }
+.w-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.w-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hud-bright);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.w-action:hover, .w-action:focus-visible { color: #fff; text-decoration: underline; outline: none; }
+
+/* the tracked task, highlighted as in the main window */
+.w-tracked { background: rgba(var(--hud-rgb), 0.55); }
+.w-tracked .w-action { color: #f2feff; }
+.w-tracked.empty { background: none; color: var(--muted); font-size: 12px; text-align: center; grid-template-columns: 1fr; }
+
+.w-list { list-style: none; margin: 0; padding: 0; min-width: 0; align-self: start; }
+.w-list .w-row { border-bottom: 1px solid rgba(var(--hud-rgb), 0.22); }
+.w-list .empty { color: var(--muted); font-size: 12px; padding: 4px 6px; }
+
+@media (prefers-reduced-motion: reduce) { .widget { transition: none; } }
+
+/* The next reminder: one line under the timer and tasks. */
+.w-reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 8px;
+  border-top: 1px solid rgba(var(--hud-rgb), 0.22);
+  font-size: 12px;
+}
+.w-reminder .w-name { flex: 1; }
+.w-when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w-rec { margin-left: 8px; color: #ff6b6b; font-variant-numeric: tabular-nums; }
+.w-rec-stop { margin-left: 6px; padding: 0 8px; font: inherit; font-size: 11px; color: #ff6b6b; background: transparent; border: 1px solid #ff6b6b; border-radius: 3px; cursor: pointer; -webkit-app-region: no-drag; }
+.w-rec-stop[hidden] { display: none; }
+.w-muted { color: var(--muted); }
+.w-reminder.ringing { background: rgba(255, 108, 47, 0.35); }
+.w-reminder.ringing .w-when { color: #fff; }

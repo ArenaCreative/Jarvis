@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'"
+  />
+  <title>Jarvis Performance</title>
+  <link rel="stylesheet" href="perf-widget.css" />
+</head>
+<body>
+  <!-- Click-through, text only, updated once a second. -->
+  <main class="perf" aria-live="off">
+    <div class="row big"><span class="label">FPS</span><span id="p-fps">&mdash;</span><span id="p-low" class="small"></span></div>
+    <div class="row"><span class="label">CPU</span><span id="p-cpu">&mdash;</span><span class="label">RAM</span><span id="p-ram">&mdash;</span></div>
+    <div class="row"><span class="label">GPU</span><span id="p-gpu">&mdash;</span></div>
+    <div class="row"><span class="label">VRAM</span><span id="p-vram">&mdash;</span></div>
+  </main>
+  <script src="perf-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'"
+  />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="settings-panel.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <span class="brand">J.A.R.V.I.S.</span>
+    <label class="model-picker">
+      <span class="model-label">Model</span>
+      <select id="model" aria-label="Language model" disabled>
+        <option value="">Loading…</option>
+      </select>
+    </label>
+    <button id="unload-btn" class="titlebar-btn ibtn" type="button" aria-label="Unload" data-name="Unload" data-tip="Free the model from GPU memory. It reloads on the next request."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 14.5 12 6l6.5 8.5z"/><path d="M5.5 19h13"/></svg></button>
+    <button id="inbox-btn" class="titlebar-btn ibtn" type="button" disabled aria-label="Inbox brief" data-name="Inbox brief" data-tip="Brief me on my inbox."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7.5"/><path d="M8.5 7.5 12 11l3.5-3.5"/><path d="M3 13.5l2.2-4.5M21 13.5 18.8 9"/><path d="M3 13.5h5.2l1.3 2.6h5l1.3-2.6H21V19H3z"/></svg></button>
+    <button id="mic-btn" class="titlebar-btn ibtn toggle" type="button" aria-pressed="false" aria-label="Mic" data-name="Mic" data-tip=""><svg class="ico on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg><svg class="ico off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M4 4l16 16"/></svg></button>
+    <button id="voice-btn" class="titlebar-btn ibtn toggle" type="button" aria-pressed="false" aria-label="Voice" data-name="Voice" data-tip=""><svg class="ico on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.2 9a4.2 4.2 0 0 1 0 6"/><path d="M18.8 6.4a8 8 0 0 1 0 11.2"/></svg><svg class="ico off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></button>
+    <button id="widget-btn" class="titlebar-btn ibtn toggle" type="button" aria-pressed="false" aria-label="Widget" data-name="Widget" data-tip="Show or hide the always-on-top tracking widget."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg></button>
+    <button id="focus-btn" class="titlebar-btn ibtn toggle" type="button" aria-pressed="false" aria-label="Focus mode" data-name="Focus mode" data-tip="Free the GPU and pause the rings and background work."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+    <button id="perf-btn" class="titlebar-btn ibtn toggle" type="button" aria-pressed="false" aria-label="Stats" data-name="Stats" data-tip="Show or hide the FPS, CPU, GPU and RAM overlay."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8 8 0 1 1 16 0"/><path d="M12 17.5l4.2-5"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><path d="M6.2 11.5l1 .6M12 8.2v1.1M17.8 11.5l-1 .6"/></svg></button>
+    <button id="notes-btn" class="titlebar-btn ibtn" type="button" aria-label="Notes" data-name="Notes" data-tip="Record the meeting (your mic and the computer sound) and write notes."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v2"/><path d="M14 3v5h5"/><path d="M8 12h5M8 16h2.5"/><path d="M13.5 20.5l.6-2.6 5.6-5.6 2 2-5.6 5.6z"/></svg></button>
+    <button id="settings-btn" class="titlebar-btn ibtn" type="button" aria-expanded="false" aria-label="Settings" data-name="Settings" data-tip="Profile, models, connections and memory."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+
+  <div class="shell">
+  <!-- Four matching cards across the top: weather, local time, the Clockify time tracker, the calendar. -->
+  <header class="infobar" aria-label="Weather, time, time tracker and calendar">
+    <section class="card card-wx" id="weather" aria-label="Weather">
+      <div class="c-h"><span>Weather</span><em id="wx-place">Local</em></div>
+      <div class="wx2">
+        <div class="hl" title="Today's high and low"><span id="wx-hi">--</span><span id="wx-lo">--</span></div>
+        <div class="wx-t"><b id="wx-temp" class="wx-temp">--</b><sup>°F</sup></div>
+        <svg id="wx-icon" class="wxi" viewBox="0 0 48 48" role="img" aria-label=""></svg>
+        <div class="fr"><span>Feels like</span><b id="wx-feels">--</b><span>Chance of rain</span><b id="wx-rain">--</b></div>
+      </div>
+      <div class="wx-c" id="wx-cond">Loading…</div>
+      <ul class="wx-days" id="wx-days" aria-label="Forecast"></ul>
+    </section>
+
+    <section class="card card-time" aria-label="Local time">
+      <div class="c-h"><span id="clock-zone">Local time</span><em id="clock-day"></em></div>
+      <div class="tm" role="timer" aria-live="off">
+        <b id="clock-hm" class="tm-hm">--:--</b>
+        <span class="tm-side"><i id="clock-ampm">--</i><i id="clock-sec">--</i></span>
+      </div>
+      <div class="dl" aria-hidden="true">
+        <div class="dl-fill" id="clock-dayfill"></div>
+        <i class="t0"><span>00</span></i><i class="t25"><span>06</span></i><i class="t50"><span>12</span></i><i class="t75"><span>18</span></i><i class="t100"><span>24</span></i>
+      </div>
+    </section>
+
+    <!-- Clockify. The ids are the ones planner.js draws the timer into (the id clock-panel is the old name). -->
+    <section class="card card-trk" id="clock-panel" aria-label="Time tracker">
+      <div class="c-h"><span>Clockify</span><em id="trk-state">Idle</em></div>
+      <div class="tk-main">
+        <div class="tk-l">
+          <button type="button" class="pill" id="timer-start">Start Timer</button>
+          <div class="timer-row" id="timer-row" hidden>
+            <span id="timer-time" class="tk-time" role="timer" aria-live="off">00:00</span>
+            <span class="timer-buttons">
+              <button type="button" class="pill tiny" id="timer-toggle">Pause</button>
+              <button type="button" class="pill tiny accent" id="timer-reset">Reset</button>
+            </span>
+          </div>
+          <div class="tk-task" id="trk-task" hidden></div>
+          <div class="tk-proj" id="trk-proj" hidden></div>
+        </div>
+        <svg class="gring" viewBox="-40 -40 80 80" role="img" aria-label="Hours logged today against the 8 hour goal">
+          <g id="trk-seg"></g>
+          <text id="trk-day" class="gr-t" y="3" text-anchor="middle">0:00</text>
+          <text class="gr-s" y="15" text-anchor="middle">OF 8:00</text>
+        </svg>
+      </div>
+      <div class="c-f"><span id="trk-hint"></span><span class="wkbar" aria-hidden="true"><i id="trk-wkfill"></i></span><span id="trk-week"></span></div>
+    </section>
+
+    <section class="card card-cal" aria-label="Calendar">
+      <div class="c-h"><span>Calendar</span><em id="cal-weekno"></em></div>
+      <div class="sb-cal">
+        <div class="cal-dial">
+          <svg viewBox="-43 -43 86 86" aria-hidden="true"><circle r="40" class="cal-ring"></circle><path id="cal-arc" class="cal-arc"></path></svg>
+          <span id="date-day" class="cal-day">--</span>
+        </div>
+        <div class="cal-text">
+          <span id="date-weekday" class="cal-weekday"></span>
+          <span class="cal-month"><span id="date-month">Month</span> <span id="date-year">----</span></span>
+        </div>
+      </div>
+      <div class="cal-week" id="cal-week" aria-hidden="true"></div>
+    </section>
+  </header>
+
+  <div class="row">
+  <main class="layout">
+    <canvas id="fx" class="particles" aria-hidden="true"></canvas>
+    <!-- The HUD sits behind the chat; older messages fade into the rings. -->
+    <section class="stage">
+      <div class="hud-wrap" aria-hidden="true">
+        <svg id="hud" viewBox="-300 -300 600 600">
+          <defs>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <radialGradient id="core-flare-fill">
+              <stop offset="0" stop-color="#d6fbfc" stop-opacity="0.95" />
+              <stop offset="0.35" stop-color="#6ee8ec" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#22c4ce" stop-opacity="0" />
+            </radialGradient>
+            <!-- soft teal glow behind the rings -->
+            <radialGradient id="hud-backglow">
+              <stop offset="0" stop-color="#22c4ce" stop-opacity="0.12" />
+              <stop offset="0.55" stop-color="#0d5a62" stop-opacity="0.06" />
+              <stop offset="1" stop-color="#020809" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="status" role="status" aria-live="polite">
+        <div id="status-text" class="status-text">Initializing…</div>
+        <div id="status-sub" class="status-sub"></div>
+        <button id="retry" class="retry" type="button" hidden>Retry</button>
+      </div>
+
+      <section id="transcript" class="transcript" aria-label="Conversation"></section>
+    </section>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <!-- Images / PDFs dropped or pasted into the chat (attachments.js); sent with the next message. -->
+      <div id="attachments" class="attachments" aria-label="Attached files" hidden></div>
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="Speak to Jarvis…  (Enter to send · Shift+Enter for newline · Esc to stop)"
+        aria-label="Message"
+        disabled
+      ></textarea>
+      <button id="send" type="submit" disabled>Send</button>
+    </form>
+  </main>
+
+  <!-- Sidebar on the right, under the top cards: reminders, then the full task list. It folds into a tray.
+       The ids are the ones the clock, reminders, Hermes and task code already draw into. -->
+  <aside class="sidebar" id="sidebar" aria-label="Reminders and tasks">
+    <div class="sb-in">
+    <section class="sb-sec" aria-label="Reminders">
+      <div class="sb-h"><span>Reminders</span><button type="button" class="sb-tog" id="sb-collapse" aria-expanded="true" aria-label="Hide reminders and tasks" title="Hide (or press [)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6"/></svg></button></div>
+      <!-- Reminders: shown only while there are open reminders (reminders-panel.js); the empty note takes its place. -->
+      <aside class="panel-stack reminders-stack" id="reminders-panel" aria-label="Reminders" aria-live="polite" hidden><div class="panel reminders">
+        <div class="panel-label"><span>Reminders</span></div>
+        <ul class="reminders-list" id="reminders-list"></ul>
+      </div></aside>
+      <div class="sb-empty" id="reminders-empty">Nothing due</div>
+
+      <!-- Hermes activity: shown only while Hermes works on a task for Jarvis. -->
+      <aside class="panel-stack hermes-stack" id="hermes-panel" aria-label="Hermes activity" aria-live="polite" hidden><div class="panel hermes">
+        <div class="panel-label"><span>Hermes</span><span id="hermes-time" class="hermes-time">0:00</span></div>
+        <div class="hermes-task" id="hermes-task"></div>
+        <ul class="hermes-steps" id="hermes-steps"></ul>
+        <div class="panel-foot" id="hermes-foot">Working…</div>
+      </div></aside>
+    </section>
+
+    <section class="sb-sec sb-tasks-sec" aria-label="Tasks">
+      <div class="sb-h"><span>Tasks</span><button type="button" class="link-btn" id="task-add-more" hidden>+ Task</button></div>
+      <div class="tasks">
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="task-empty" id="task-empty">
+          <span>No tasks today</span>
+          <button type="button" class="pill" id="task-add">Add Task</button>
+        </div>
+        <form class="task-form" id="task-form" hidden>
+          <input id="task-input" maxlength="80" autocomplete="off" placeholder="New task, then Enter" aria-label="New task">
+        </form>
+      </div>
+    </section>
+    </div>
+    <!-- The slim tray the sidebar folds into; hover shows the arrow that brings it back. -->
+    <button type="button" class="sb-tray" id="sb-tray" aria-label="Show reminders and tasks" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L5 8l6 6"/></svg><span id="sb-tray-text">Reminders · Tasks</span></button>
+  </aside>
+  </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

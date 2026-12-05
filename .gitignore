@@ -1,0 +1,46 @@
+# Dependencies and virtual environments
+node_modules/
+jarvis-desktop/jarvis-test/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and personal data: never commit or ship these
+.env
+.env.*
+!.env.example
+.jarvis/
+.jarvis-data/
+*token*.json
+*.pem
+*.key
+settings.local.json
+
+# Local-only settings (the shipped default is settings.default.json)
+jarvis-desktop/settings.json
+
+# Backups, scratch and personal leftovers
+_backup*/
+**/_backup*/
+.tmp-captions/
+tmp-*.py
+.freebuff/
+*.log
+*.pdf
+
+# Build output and installers
+dist/
+out/
+release/
+*.exe
+*.dmg
+*.zip
+
+# Developer notes with personal context, and one-off files: not shipped
+CLAUDE.md
+jarvis-desktop/CLAUDE.md
+docs/plans/
+*.bak
+*.bak-*
+*.jarvis-backup
+Jarvis Architecture.pdf
