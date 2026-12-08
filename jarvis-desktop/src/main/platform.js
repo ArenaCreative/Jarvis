@@ -35,7 +35,7 @@ const MAC_BIN_DIRS = ['/opt/homebrew/bin', '/usr/local/bin'];
 
 /** Absolute paths to try for a command-line tool on macOS or Linux when it is not on the app's PATH. */
 function unixCandidates(name) {
-  return MAC_BIN_DIRS.map((dir) => path.join(dir, name));
+  return MAC_BIN_DIRS.map((dir) => path.posix.join(dir, name));
 }
 
 /** The first line of `which name`, or '' (macOS and Linux). */
