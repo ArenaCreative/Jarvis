@@ -9,8 +9,11 @@
   <title>J.A.R.V.I.S.</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="settings-panel.css" />
+  <link rel="stylesheet" href="startup.css" />
 </head>
-<body>
+<body class="startup">
+  <!-- Start-up screen (startup.js): covers the window until Jarvis is ready; the top cards show through it. -->
+  <div id="startup" aria-hidden="true"><canvas></canvas></div>
   <div class="titlebar">
     <span class="brand">J.A.R.V.I.S.</span>
     <label class="model-picker">

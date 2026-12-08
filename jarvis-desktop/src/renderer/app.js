@@ -10,6 +10,7 @@ import { createSuggestionCard } from './suggestion-card.js';
 import { createMealPlanCard } from './meal-plan-card.js';
 import { createVoice } from './voice.js';
 import { startInfoBar } from './infobar.js';
+import { startStartup } from './startup.js';
 import { startDeck } from './deck.js';
 import { startSpellMenu } from './spell-menu.js';
 import { startHermesPanel } from './hermes-panel.js';
@@ -24,6 +25,7 @@ import { startSetup } from './setup-wizard.js';
 
 document.body.classList.add(`platform-${window.jarvis.platform || 'win32'}`); // lets the CSS make room for the macOS window buttons
 const hud = createHud(document.getElementById('hud'));
+startStartup(); // the start-up screen; ends when the server, Ollama, VoiceBox and the voice warm-up are done
 startInfoBar();
 startDeck();
 startSpellMenu();

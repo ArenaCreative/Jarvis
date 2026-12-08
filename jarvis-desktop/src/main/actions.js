@@ -39,9 +39,9 @@ function createActionRegistry(send, { now = Date.now, ttlMs = PENDING_TTL_MS } =
    * @param {{ heading: string, title: string, details: string[], confirmLabel?: string, choices?: { id: string, label: string, checked: boolean }[], ttl?: number, execute: (o: { selected: string[] }) => Promise<ActionResult> }} action
    * @returns {string} id
    */
-  function propose({ heading, title, details, confirmLabel = 'Approve', choices = [], ttl = ttlMs, execute }) {
+  function propose({ heading, title, details, confirmLabel = 'Approve', choices = [], ttl = ttlMs, execute, onCancel }) {
     const id = randomUUID();
-    pending.set(id, { execute, expiresAt: now() + ttl, choices });
+    pending.set(id, { execute, expiresAt: now() + ttl, choices, onCancel });
     send('jarvis:confirm', { id, heading, title, details: details.filter(Boolean), confirmLabel, ...(choices.length ? { choices } : {}), ttlMs: ttl });
     return id;
   }
@@ -61,7 +61,9 @@ function createActionRegistry(send, { now = Date.now, ttlMs = PENDING_TTL_MS } =
   }
 
   function cancel(id) {
+    const entry = pending.get(id);
     pending.delete(id);
+    try { entry?.onCancel?.(); } catch { /* best effort */ }
   }
 
   async function undo(id) {

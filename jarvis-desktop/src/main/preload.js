@@ -77,6 +77,8 @@ contextBridge.exposeInMainWorld('jarvis', {
   },
   stop: () => ipcRenderer.invoke('jarvis:stop'),
   onStatus: (cb) => subscribe('jarvis:status', cb),
+  onStartup: (cb) => subscribe('jarvis:startup', cb),
+  startupState: () => ipcRenderer.invoke('startup:get'),
   onToken: (cb) => subscribe('jarvis:token', cb),
   onTool: (cb) => subscribe('jarvis:tool', cb),
   onConfirm: (cb) => subscribe('jarvis:confirm', cb),

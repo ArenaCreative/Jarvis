@@ -147,9 +147,12 @@ function createReflectionState(file = STATE_PATH, { now = Date.now } = {}) {
       const s = JSON.parse(fs.readFileSync(file, 'utf8'));
       const fresh = Array.isArray(s.pending) && now() - Date.parse(s.pendingSince) < PENDING_MAX_AGE_MS;
       const pending = fresh ? s.pending : [];
-      return { reflected: Array.isArray(s.reflected) ? s.reflected : [], pending, pendingSince: pending.length ? s.pendingSince : null };
+      return {
+        reflected: Array.isArray(s.reflected) ? s.reflected : [], pending, pendingSince: pending.length ? s.pendingSince : null,
+        notifiedDay: typeof s.notifiedDay === 'string' ? s.notifiedDay : '',
+      };
     } catch {
-      return { reflected: [], pending: [], pendingSince: null };
+      return { reflected: [], pending: [], pendingSince: null, notifiedDay: '' };
     }
   }
   const write = (state) => writeAtomic(file, JSON.stringify(state, null, 2));
@@ -165,11 +168,16 @@ function createReflectionState(file = STATE_PATH, { now = Date.now } = {}) {
         reflected: [...new Set([...s.reflected, ...days])].sort().slice(-60),
         pending,
         pendingSince: pending.length ? s.pendingSince || new Date(now()).toISOString() : null,
+        notifiedDay: s.notifiedDay,
       });
       return pending;
     },
     clearPending() {
       write({ ...read(), pending: [], pendingSince: null });
+    },
+    /** Remembered on disk so the "I picked up N things" notice is not repeated on every launch. */
+    markNotified(day) {
+      write({ ...read(), notifiedDay: day });
     },
   };
 }
@@ -195,8 +203,20 @@ async function reflect({ log, state, memory, ask, today = localDay(), paused = (
 
 /** The approval card for the waiting suggestions; approving saves them all (Undo removes them). */
 function proposeLearnings({ state, memory, proposeAction }) {
-  const pending = state.read().pending;
-  if (!pending.length) return 'There is nothing new from recent conversations to review.';
+  // Drop anything already in memory (saved by hand or by an earlier card) so it is never offered again.
+  const known = memory.read();
+  const pending = state.read().pending.filter((p) => {
+    try {
+      addItem(known, p.kind, p.text);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  if (!pending.length) {
+    state.clearPending();
+    return 'There is nothing new from recent conversations to review.';
+  }
   const plural = pending.length === 1 ? '' : 's';
   proposeAction({
     heading: 'Remember these?',
@@ -206,6 +226,7 @@ function proposeLearnings({ state, memory, proposeAction }) {
       'Approving saves all of them. If one is wrong, say "forget …" afterwards.',
     ],
     confirmLabel: 'Remember all',
+    onCancel: () => state.clearPending(), // declined or dismissed: do not ask again
     execute: async () => {
       const saved = [];
       for (const p of pending) {

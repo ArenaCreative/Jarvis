@@ -1,0 +1,22 @@
+/* Start-up screen (startup.js). Orbitron is bundled (SIL Open Font License, fonts/Orbitron-OFL.txt). */
+@font-face {
+  font-family: 'Orbitron';
+  src: url('fonts/Orbitron.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: block;
+}
+
+/* The real window is on screen from the first frame; the screen is a transparent layer over it that draws the
+   grid, stage list and percentage and shields the held-back buttons from clicks until it is done. */
+#startup { position: fixed; inset: 0; z-index: 900; }
+#startup canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Held back until their turn (startup.js reveals them with inline styles and clears those at the end). */
+body.startup .titlebar,
+body.startup .sidebar,
+body.startup .composer,
+body.startup .status,
+body.startup .infobar .card,
+body.startup #fx { opacity: 0; }
+body.startup .hud-wrap { transition: none; }
+body.startup #hud .layer { opacity: 0; }

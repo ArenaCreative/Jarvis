@@ -25,6 +25,12 @@ const userProfile = require('./user-profile');
 const { createConnections } = require('./connections');
 const { createSetup } = require('./setup');
 const ollama = require('./ollama');
+// Start-up screen feed (startup.js): which of the model server, Ollama, VoiceBox and the voice warm-up are up.
+const startup = require('./startup').createStartup({
+  send: (channel, payload) => send(channel, payload),
+  ollamaUp: async () => (await ollama.status()).up,
+  voiceboxUp: async () => { await fetch(voicebox.BASE_URL, { signal: AbortSignal.timeout(1500) }); return true; }, // any answer means it is running
+});
 const { modelName, snapContext, CONTEXT_STOPS } = require('./settings');
 const { EMBED_MODEL } = require('./recall');
 const { createTray } = require('./tray');
@@ -71,7 +77,6 @@ const REFLECT_EVERY_MS = 60 * 60_000; // only days before today are reflected on
 const REFLECT_FIRST_AFTER_MS = 90_000; // let start-up (voice warm-up, Outlook sync) finish first
 const REFLECTION_MAX_TOKENS = 3000;
 let reflecting = false;
-let reflectionNotifiedDay = '';
 
 async function runReflection() {
   if (reflecting || activeChat || focus.isOn()) return; // never compete with the user for the model
@@ -87,8 +92,8 @@ async function runReflection() {
       }),
     });
     const today = reflection.localDay();
-    if (pending.length && reflectionNotifiedDay !== today) {
-      reflectionNotifiedDay = today; // one nudge a day; "what did you learn?" works any time
+    if (pending.length && reflectionState.read().notifiedDay !== today) {
+      reflectionState.markNotified(today); // one nudge a day; "what did you learn?" works any time
       send('jarvis:reflection', { count: pending.length });
     }
   } catch (err) {
@@ -500,6 +505,7 @@ let telegramTimer = null;
 
 async function boot() {
   send('jarvis:status', { state: 'booting', model: jarvis.readDefaultModel() });
+  startup.begin();
   // Monday Pulse: the weekday startup scan of the Creative Requests group (read-only). It talks to
   // monday.com, not the local model, so it runs even when the model server does not come up.
   mondayPulse.start({
@@ -508,6 +514,7 @@ async function boot() {
   });
   try {
     await jarvis.ensureServer((line) => send('jarvis:log', line));
+    startup.server(true);
     send('jarvis:status', { state: 'ready', model: jarvis.readDefaultModel() });
     setTimeout(runDailyUpdate, 5000); // first launch of the day
     health.start(); // watches the four local services from now on (quiet for the first 3 minutes)
@@ -529,8 +536,10 @@ async function boot() {
       reflectionTimer = setInterval(runReflection, REFLECT_EVERY_MS);
     }
     // Load the voice model and look up the profile now, so the first reply isn't the slow one.
-    voicebox.synthesize('Ready.').catch(() => {});
+    startup.warmup(voicebox.synthesize('Ready.'));
   } catch (err) {
+    startup.server(false);
+    startup.skipWarmup();
     send('jarvis:status', { state: 'offline', error: err.message });
   }
 }
@@ -671,6 +680,7 @@ ipcMain.handle('voice:profiles', safe(async () => ({ profiles: await voicebox.li
 
 
 ipcMain.handle('jarvis:boot', () => boot());
+ipcMain.handle('startup:get', () => startup.get());
 
 // "Review" / "Not now" on the reflection notice.
 ipcMain.handle('reflection:review', () => ({ message: proposeReflection() }));

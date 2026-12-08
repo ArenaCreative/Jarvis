@@ -52,15 +52,13 @@ const panelTools = {
         properties: {
           title: { type: 'string', description: 'Short task name, e.g. "Call the vet".' },
           time: { type: 'string', description: 'Optional time today, HH:MM 24-hour, e.g. "14:00".' },
-          link: { type: 'string', description: 'Optional https link shown under the task, e.g. the monday.com board it belongs to.' },
-          link_label: { type: 'string', description: 'Optional short name for the link, e.g. the board name.' },
         },
         required: ['title'],
       },
     },
     run: async (a, ctx) => {
       const time = TIME.test(String(a.time || '')) ? a.time : undefined;
-      const task = ctx.tasks.add({ title: a.title, time, link: a.link, linkLabel: a.link_label });
+      const task = ctx.tasks.add({ title: a.title, time });
       return `Added "${task.title}"${time ? ` at ${time}` : ''} to today's tasks.`;
     },
   },
