@@ -231,20 +231,20 @@ export function startStartup() {
     }
     g.globalAlpha = 1;
 
-    // the percentage, where the status text sits in the window
-    const st = q('.status')?.getBoundingClientRect();
+    // the percentage sits in the middle of the rings; the one-line labels sit just inside the first big ring
     const sx = hx;
-    const sy = st ? st.top + st.height / 2 - 6 : hy + 330 * u;
+    const sy = hy;
+    const lineY = hy + 126 * u;
     g.globalAlpha = A;
-    text(`${String(Math.round(fin ? 100 : sm * 100)).padStart(2, '0')}%`, sx, sy + 4, 30, fin ? '#fff' : TEAL);
+    text(`${String(Math.round(fin ? 100 : sm * 100)).padStart(2, '0')}%`, sx, sy + 9, 28, fin ? '#fff' : TEAL);
     const next = STAGES.find((_, i) => !ended(i));
-    if (mode === 'min') text(next ? `STARTING ${next.label.toUpperCase()}…` : 'READY', sx, sy + 30, 11, '#5fb', 'center', 3, UI, 400);
-    else if (!fin) text('SYSTEM STARTUP', sx, sy + 30, 11, MID, 'center', 5, UI, 500);
+    if (mode === 'min') text(next ? `STARTING ${next.label.toUpperCase()}…` : 'READY', sx, lineY, 11, '#5fb', 'center', 3, UI, 400);
+    else if (!fin) text('SYSTEM STARTUP', sx, lineY, 11, MID, 'center', 5, UI, 500);
     g.globalAlpha = 1;
     if (fin) {
       if (ft < 0.4) { g.fillStyle = `rgba(25,211,197,${0.1 * (1 - ft / 0.4)})`; g.fillRect(0, top, W, H - top); }
       g.globalAlpha = 1 - clamp((ft - HOLD_S - 0.1) / 0.4);
-      if (ft > 0.2) text('ONLINE AND READY', sx, sy + 30, 12, `rgba(255,255,255,${clamp((ft - 0.2) / 0.3)})`, 'center', 6, UI, 500);
+      if (ft > 0.2) text('ONLINE AND READY', sx, lineY, 12, `rgba(255,255,255,${clamp((ft - 0.2) / 0.3)})`, 'center', 6, UI, 500);
       g.globalAlpha = 1;
     }
 
