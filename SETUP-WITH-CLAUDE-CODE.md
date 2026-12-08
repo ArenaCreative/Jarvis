@@ -5,6 +5,12 @@ description: Set up Jarvis on this computer (installs, models, voice, accounts) 
 You are setting up **Jarvis**, a local AI assistant, on this person's computer. Work step by step,
 say what you are about to do before you do it, and keep your messages short and plain.
 
+## Before you start: get the code
+
+If this folder is not on the computer yet: the person needs an **accepted** invite to the ArenaCreative
+organization on GitHub, plus Git (https://git-scm.com/downloads) and the GitHub CLI (https://cli.github.com).
+Then run `gh auth login` (they sign in themselves), `gh auth setup-git`, and `gh repo clone ArenaCreative/Jarvis`.
+
 ## Ground rules (read first)
 
 1. **Everything uses the person's OWN accounts and keys.** Never use, look for, or copy anyone else's keys. This repository contains none.

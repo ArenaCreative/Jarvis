@@ -27,6 +27,21 @@ instead, and the rest simply stays out of the way.
 
 ## Install
 
+### First, get the code
+
+The repository is private, so you need an invite to the **ArenaCreative** organization on GitHub,
+and you need to accept it (check your email, or <https://github.com/ArenaCreative>).
+
+1. Install **[Git](https://git-scm.com/downloads)** and the **[GitHub CLI](https://cli.github.com)**.
+2. Open a new terminal and run:
+
+   ```bash
+   gh auth login
+   gh auth setup-git
+   gh repo clone ArenaCreative/Jarvis
+   cd Jarvis
+   ```
+
 ### The easy way: with Claude Code
 
 1. Install [Claude Code](https://claude.com/claude-code) and open this folder in it.
